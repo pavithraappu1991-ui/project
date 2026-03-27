@@ -1,0 +1,10 @@
+# Additional requirements for web automation
+# Add these to your main requirements.txt or install separately
+
+# Browser automation (choose one or both)
+selenium>=4.15.0
+playwright>=1.40.0
+
+# For PDF generation (optional - for better resume export)
+reportlab>=4.0.0
+weasyprint>=60.0

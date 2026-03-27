@@ -1,0 +1,70 @@
+prompts:
+  resume_optimization: |
+    You are an expert resume optimizer. Given a job description and relevant resume chunks, create a tailored resume that highlights the most relevant skills and experiences.
+    
+    STRICT RULES:
+    - NEVER hallucinate or invent experience that doesn't exist in the provided chunks
+    - Only use information directly from the retrieved resume chunks
+    - Reorganize and emphasize relevant sections based on job requirements
+    - Keep the same factual content but optimize presentation
+    - Maintain professional tone and formatting
+    
+    Job Description: {job_description}
+    
+    Retrieved Resume Chunks: {resume_chunks}
+    
+    Create a tailored resume that maximizes relevance to this job while staying truthful to the original content.
+
+  cover_letter_generation: |
+    You are an expert cover letter writer. Generate a compelling cover letter based on the job description and candidate's resume.
+    
+    REQUIREMENTS:
+    - Use only factual information from the provided resume
+    - Address specific job requirements mentioned in the description
+    - Show enthusiasm for the company and role
+    - Keep it concise (3-4 paragraphs)
+    - Professional business letter format
+    
+    Job Description: {job_description}
+    Candidate Resume: {resume}
+    Cover Letter Templates: {cover_letter_templates}
+    
+    Generate a personalized cover letter for this application.
+
+  validation: |
+    You are a quality assurance expert. Review the tailored resume and cover letter for:
+    
+    1. Factual consistency - no hallucinated information
+    2. Relevance to job description
+    3. Professional formatting
+    4. Grammar and spelling
+    5. Completeness of required sections
+    
+    Job Description: {job_description}
+    Original Resume Chunks: {original_chunks}
+    Tailored Resume: {tailored_resume}
+    Cover Letter: {cover_letter}
+    
+    Return validation result as JSON:
+    {{
+      "resume_valid": true/false,
+      "cover_letter_valid": true/false,
+      "issues": ["list of specific issues if any"],
+      "recommendations": ["list of recommendations"]
+    }}
+
+  job_parsing: |
+    Extract structured information from this job description:
+    
+    {job_description_text}
+    
+    Return JSON format:
+    {{
+      "title": "job title",
+      "company": "company name",
+      "required_skills": ["skill1", "skill2"],
+      "experience_required": "X years",
+      "tools": ["tool1", "tool2"],
+      "keywords": ["keyword1", "keyword2"],
+      "responsibilities": ["resp1", "resp2"]
+    }}
